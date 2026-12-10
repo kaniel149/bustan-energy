@@ -6,6 +6,10 @@ export type SeoFaq = { q: string; a: string }
 export type SeoLocale = {
   metaTitle: string
   metaDescription: string
+  /** Document title without the brand suffix. English route only; falls back to metaTitle. */
+  headTitle?: string
+  /** Meta, Open Graph, and Twitter description. English route only; falls back to metaDescription. */
+  headDescription?: string
   badge: string
   h1: string
   sub: string
@@ -208,6 +212,8 @@ export const SEO_PAGES: SeoPage[] = [
     "en": {
       "metaTitle": "Solar EPC Thailand: Own Your System",
       "metaDescription": "Solar EPC in Thailand: own your rooftop system outright for the highest long-term return. Tier-1 equipment, PEA/MEA coordination, full O&M. Send your bill for a free estimate.",
+      "headTitle": "Commercial Solar Installation Thailand (EPC)",
+      "headDescription": "Commercial rooftop solar installation in Thailand, turnkey EPC: you own the system. Tier-1 equipment, PEA/MEA approval and full O&M. Send your bill for a free estimate.",
       "badge": "Commercial Solar · Thailand",
       "h1": "Solar EPC Thailand: Engineer, Procure and Own Your System",
       "sub": "Buy the system once and capture the full savings for its 25-year life. Bustan Energy delivers turnkey EPC and ongoing O&M.",
