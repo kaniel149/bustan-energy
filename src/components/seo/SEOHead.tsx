@@ -23,6 +23,8 @@ interface SEOHeadProps {
   schema?: object | object[]
   /** Absolute URL to the Open Graph image (1200×630). Falls back to default OG image. */
   ogImage?: string
+  /** og:image:alt. Defaults to the title prop (brand suffix is not included). */
+  ogImageAlt?: string
   /** Set to true on blog post pages to use og:type="article" */
   isArticle?: boolean
   /** Robots directive. Defaults to "index, follow". */
@@ -59,6 +61,7 @@ export function SEOHead({
   localizedHebrew = false,
   schema,
   ogImage,
+  ogImageAlt,
   isArticle = false,
   robots = 'index, follow',
   englishOnly = false,
@@ -117,7 +120,7 @@ export function SEOHead({
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={title} />
+      <meta property="og:image:alt" content={ogImageAlt ?? title} />
 
       {/* Twitter / X Card */}
       <meta name="twitter:card" content="summary_large_image" />

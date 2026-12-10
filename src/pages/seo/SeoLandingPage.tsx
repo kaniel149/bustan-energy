@@ -20,6 +20,9 @@ export default function SeoLandingPage({ page }: { page: SeoPage }) {
   const { lang, langPath } = useLanguage()
   const c = lang === 'th' ? page.th : page.en
   const ctaHref = langPath(page.ctaHref)
+  // English head overrides stay off /th and /he, and off JSON-LD (still metaTitle / metaDescription).
+  const title = lang === 'en' && c.headTitle ? c.headTitle : c.metaTitle
+  const description = lang === 'en' && c.headDescription ? c.headDescription : c.metaDescription
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -34,11 +37,12 @@ export default function SeoLandingPage({ page }: { page: SeoPage }) {
   return (
     <div className="bustan-home overflow-hidden bg-[var(--bustan-paper)] text-ink">
       <SEOHead
-        title={c.metaTitle}
-        description={c.metaDescription}
+        title={title}
+        description={description}
         path={`/${page.slug}`}
         lang={lang}
         ogImage="https://bustan-energy.com/assets/images/strategy-01-aerial.png"
+        ogImageAlt={c.metaTitle}
         schema={serviceSchema}
       />
 
